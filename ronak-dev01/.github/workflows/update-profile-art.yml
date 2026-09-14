@@ -1,0 +1,47 @@
+name: Update profile art
+
+# Refreshes the contribution heatmap daily using only the public,
+# unauthenticated GitHub contributions endpoint -- no PAT, no secrets.
+# Repo Settings -> Actions -> General -> Workflow permissions must be set to
+# "Read and write" for the auto-commit step to be able to push.
+
+on:
+  schedule:
+    - cron: "0 2 * * *"   # 02:00 UTC daily
+  workflow_dispatch: {}    # allow manual "Run workflow" trigger
+
+permissions:
+  contents: write
+
+jobs:
+  update-art:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Fetch contribution data
+        env:
+          GH_PROFILE_USER: ronak-dev01
+        run: python scripts/fetch_contributions.py
+
+      - name: Render contribution heatmap SVG
+        env:
+          GH_PROFILE_USER: ronak-dev01
+        run: python scripts/render_heatmap_svg.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/contributions.json contrib-heatmap.svg
+          git diff --cached --quiet || git commit -m "chore: refresh contribution art [skip ci]"
+          git push
