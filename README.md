@@ -19,7 +19,7 @@
 
 </details>
 
-<img src="./assets/stack.svg?v=2" width="100%" alt="Technology stack: Python, Java, C++, SQL, React, JavaScript, HTML, CSS, Node.js, MongoDB, Azure and Git"/>
+<img src="./assets/technology.svg?v=1" width="100%" alt="Technology stack: Python, Java, C++, SQL, React, JavaScript, HTML, CSS, Node.js, MongoDB, Azure and Git"/>
 
 <details>
 <summary>More tools and libraries</summary>
