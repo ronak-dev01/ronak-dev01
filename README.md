@@ -1,5 +1,5 @@
 <div align="center">
-<img src="./assets/hero.svg?v=1" width="100%" alt="Ronak — Final Year BCA Student and aspiring software developer"/>
+<img src="./assets/hero-animated.svg?v=1" width="100%" alt="Ronak — Final Year BCA Student and aspiring software developer"/>
 <p><a href="https://www.linkedin.com/in/ronak-bh94">LinkedIn</a> · <a href="mailto:ronakbh949471@gmail.com">Email</a> · <a href="https://github.com/ronak-dev01">GitHub</a></p>
 </div>
 
